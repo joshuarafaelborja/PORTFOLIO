@@ -4,9 +4,11 @@
 //
 // Images are imported from src/assets/work/filmap/ and resized by astro:assets.
 // Phone screenshots are 480 x 972 (v0 exports 479 x 971).
-// Not used on the page: mid-map.png, v1-map-hero.jpg, v1-phone-entrance.png. card.png is the hero and the
-// homepage card.
+// Not used on the page: mid-map.png, v1-map-hero.jpg, v1-phone-entrance.png.
+// card.png is the hero and the homepage card. style-guide.png opens from the style
+// guide card (optional at build time, see styleGuide).
 
+import type { ImageMetadata } from "astro";
 import glide from "../assets/work/filmap/glide.mp4?url";
 import scheduleToMap from "../assets/work/filmap/schedule-to-map.mp4?url";
 import card from "../assets/work/filmap/card.png";
@@ -143,11 +145,11 @@ export const fpac = {
 	eyebrow: "Design Decision",
 	heading: "Letting go of FPAC",
 	body: "The festival's map and brand belong to FilAM Arts, so rather than depend on their assets I built a fictional demo event, Lantern Meadow Festival. That pushed a bigger decision: make FilMap a reusable tool, not a one-off. It meant less of the original story, but a stronger product.",
-	// Screen recording, 720 x 1248, 5.0s, no audio, 409 KB.
+	// Screen recording, 720 x 1270 (re-export with the full tab bar), 5.0s, no audio, 383 KB.
 	video: {
 		src: scheduleToMap,
 		width: 720,
-		height: 1248,
+		height: 1270,
 		label: "Tapping a set in FilMap's schedule: the map opens and centers on its stage",
 		play: "Play",
 		pause: "Pause",
@@ -180,6 +182,46 @@ export const uiKit = {
 		label: "Compare the map before and after the UI kit",
 		caption: "Drag to compare the same map before testing and after the UI kit.",
 	},
+};
+
+// Style guide card (in the UI kit section) and its lightbox. The image is optional at
+// build time: import.meta.glob finds nothing until style-guide.png is added, and the
+// card then opens a "not added yet" note instead of the image.
+const styleGuideImage = Object.values(
+	import.meta.glob<ImageMetadata>("../assets/work/filmap/style-guide.png", { eager: true, import: "default" }),
+)[0];
+
+export const styleGuide = {
+	heading: "FilMap UI kit",
+	cta: "View full style guide →",
+	label: "FilMap UI kit: view full style guide",
+	// Base palette, then one color per map marker. First Aid is the only white marker.
+	base: [
+		{ name: "Primary", hex: "#2F6B6E" },
+		{ name: "Secondary", hex: "#5D701A" },
+		{ name: "Ink", hex: "#0E0F11" },
+		{ name: "Surface", hex: "#FDFDFD" },
+		{ name: "Muted", hex: "#EEF0F0" },
+	],
+	markers: [
+		{ name: "Stages", hex: "#6A3D7C" },
+		{ name: "Food", hex: "#B4561C" },
+		{ name: "Shopping", hex: "#2F6B6E" },
+		{ name: "Restrooms", hex: "#2E4F86" },
+		{ name: "Water", hex: "#1F7699" },
+		{ name: "Info", hex: "#4B5563" },
+		{ name: "Entrance", hex: "#0E0F11" },
+		{ name: "First Aid", hex: "#FFFFFF", border: "#B3261E" },
+	],
+	type: { sample: "Aa", label: "Title 20 · Body 14" },
+	radii: [4, 8, 12],
+	rules: "44px tap targets · red only for medical · 4px grid",
+	image: styleGuideImage
+		? { src: styleGuideImage, alt: "FilMap style guide in Figma: color palette, map marker colors, type scale and components" }
+		: undefined,
+	missing: "The style guide image hasn't been added yet.",
+	dialogLabel: "FilMap style guide",
+	close: "Close",
 };
 
 export const fixes = {

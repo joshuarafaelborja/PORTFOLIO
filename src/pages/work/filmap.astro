@@ -23,6 +23,7 @@ import {
 	tryIt,
 	fpac,
 	uiKit,
+	styleGuide,
 	fixes,
 	categories,
 	next,
@@ -201,7 +202,75 @@ const catVars = (c: (typeof categories)[number]) =>
 			</div>
 			<figcaption class={text}>{uiKit.slider.caption}</figcaption>
 		</figure>
-		{/* TODO: Figma style guide image (colors, type and components) goes here. */}
+		<!-- Style guide card: the whole card is one button that opens the full style guide in a
+		     native <dialog>. Swatches, type and radii are decorative (the button has its own name).
+		     Inside a button only phrasing content is allowed, so everything is a span. -->
+		<button
+			type="button"
+			class="filmap-feature filmap-sg-card mb-2 flex w-full cursor-pointer flex-col gap-4 p-6 text-left font-space-grotesk text-base text-[#1a1a1a]"
+			aria-label={styleGuide.label}
+			aria-haspopup="dialog"
+			data-sg-open
+		>
+			<span class="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+				<span class="font-bold">{styleGuide.heading}</span>
+				<span class="filmap-sg-cta text-[#2f6b6e]">{styleGuide.cta}</span>
+			</span>
+			<span class="flex w-full flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6" aria-hidden="true">
+				<span class="flex flex-wrap gap-3">
+					{[styleGuide.base, styleGuide.markers].map((group) => (
+						<span class="flex flex-wrap gap-1.5">
+							{group.map((c) => (
+								<span
+									class="filmap-sg-swatch"
+									title={`${c.name} ${c.hex}${"border" in c ? `, ${c.border} border` : ""}`}
+									style={`background-color: ${c.hex}${"border" in c ? `; border-color: ${c.border}; border-width: 2px` : ""}`}
+								></span>
+							))}
+						</span>
+					))}
+				</span>
+				<span class="flex items-center gap-3">
+					<span class="filmap-sg-aa">{styleGuide.type.sample}</span>
+					<span>{styleGuide.type.label}</span>
+				</span>
+				<span class="flex items-end gap-3">
+					{styleGuide.radii.map((r) => (
+						<span class="flex flex-col items-center gap-1">
+							<span class="filmap-sg-radius" style={`border-radius: ${r}px`}></span>
+							<span>{r}</span>
+						</span>
+					))}
+				</span>
+			</span>
+			<span>{styleGuide.rules}</span>
+		</button>
+		<dialog class="filmap-sg-dialog" aria-label={styleGuide.dialogLabel} data-sg-dialog>
+			<span class="sticky top-0 z-10 flex justify-end border-b border-[#d4d2cc] bg-[#fdfdfd] p-2">
+				<button
+					type="button"
+					autofocus
+					data-sg-close
+					class="filmap-sg-close min-h-11 min-w-11 cursor-pointer rounded-[8px] border border-[#0e0f11] bg-[#fdfdfd] px-4 font-space-grotesk text-base font-bold text-[#0e0f11]"
+				>
+					{styleGuide.close}
+				</button>
+			</span>
+			{
+				styleGuide.image ? (
+					<Image
+						src={styleGuide.image.src}
+						alt={styleGuide.image.alt}
+						widths={[1000, 1440]}
+						sizes="(min-width: 1032px) 1000px, 100vw"
+						loading="lazy"
+						class="block h-auto w-full"
+					/>
+				) : (
+					<p class="p-6 font-space-grotesk text-base text-[#1a1a1a]">{styleGuide.missing}</p>
+				)
+			}
+		</dialog>
 	</CaseStudySection>
 
 	<CaseStudySection eyebrow={fixes.eyebrow} heading={fixes.heading}>
@@ -339,6 +408,58 @@ const catVars = (c: (typeof categories)[number]) =>
 		outline-offset: 2px;
 	}
 
+	/* Style guide card and lightbox. */
+	.filmap-sg-card:hover .filmap-sg-cta {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.filmap-sg-card:focus-visible {
+		outline: 3px solid #0e0f11;
+		outline-offset: 4px;
+	}
+	.filmap-sg-swatch {
+		box-sizing: border-box;
+		width: 20px;
+		height: 20px;
+		border: 1px solid rgb(14 15 17 / 0.2);
+		border-radius: 4px;
+	}
+	.filmap-sg-aa {
+		font-family: var(--filmap-font);
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 1;
+		color: #0e0f11;
+	}
+	.filmap-sg-radius {
+		width: 24px;
+		height: 24px;
+		border: 2px solid #0e0f11;
+		background-color: #e6ecd2;
+	}
+	.filmap-sg-dialog {
+		width: min(1000px, calc(100vw - 32px));
+		max-width: none;
+		max-height: calc(100dvh - 32px);
+		margin: auto;
+		padding: 0;
+		overflow: auto;
+		overscroll-behavior: contain;
+		border: 4px solid #2f6b6e;
+		border-radius: 12px;
+		background-color: #fdfdfd;
+	}
+	.filmap-sg-dialog::backdrop {
+		background-color: rgb(14 15 17 / 0.7);
+	}
+	.filmap-sg-close:hover {
+		background-color: #eef0f0;
+	}
+	.filmap-sg-close:focus-visible {
+		outline: 3px solid #0e0f11;
+		outline-offset: 2px;
+	}
+
 	/* Category picker. */
 	.filmap-cat,
 	.filmap-details {
@@ -468,6 +589,26 @@ const catVars = (c: (typeof categories)[number]) =>
 		};
 		input.addEventListener("input", update);
 		update();
+	});
+
+	// Style guide lightbox: native <dialog>. Esc closes it (built in), as do Close and a
+	// click on the backdrop. Page scroll is locked while open; focus returns to the card.
+	document.querySelectorAll<HTMLButtonElement>("[data-sg-open]").forEach((card) => {
+		const dialog = card.nextElementSibling as HTMLDialogElement;
+		const close = dialog.querySelector<HTMLButtonElement>("[data-sg-close]")!;
+		card.addEventListener("click", () => {
+			document.documentElement.style.overflow = "hidden";
+			dialog.showModal();
+			close.focus();
+		});
+		close.addEventListener("click", () => dialog.close());
+		dialog.addEventListener("click", (e) => {
+			if (e.target === dialog) dialog.close();
+		});
+		dialog.addEventListener("close", () => {
+			document.documentElement.style.overflow = "";
+			card.focus();
+		});
 	});
 
 	// Category picker.
