@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FilMap case study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9EF}
+a{color:#1A1A1A}a:hover{color:#0052CC}
+h1,h2,h3,p,figure,ul{margin:0}
+button{font:inherit}
+</style>
+</helmet>
+<div style="background: #FBF9EF; color: #1A1A1A; font-family: 'Space Grotesk', sans-serif; font-size: 16px; line-height: 1.5; padding: 29px 24px 25px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 960px; display: flex; flex-direction: column; gap: 32px">
+
+<nav style="height: 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D4D2CC">
+<a href="#" style="font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif; font-size: 36px; font-weight: 700; color: #0052CC; text-decoration: none">JB</a>
+<div style="display: flex; gap: 32px; font-weight: 700"><a href="#" style="text-decoration: none">ABOUT ME</a></div>
+</nav>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<h1 style="font-size: 24px; font-weight: 700">FilMap</h1>
+<div style="background: #E6ECD2; border: 1px solid #D4D2CC; border-radius: 4px; padding: 32px 16px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap">
+<img src="/_blob/8235dbcb26838c68dc375e7d80bdcda5" alt="FilMap map tab" style="width: 220px; height: auto; border-radius: 12px; border: 1px solid #C4C8CA">
+<img src="/_blob/1f0537ab5d5298a9b7711ce17216ca50" alt="FilMap vendors tab" style="width: 220px; height: auto; border-radius: 12px; border: 1px solid #C4C8CA">
+<img src="/_blob/54b12e0e857583a886c300309b7c407c" alt="FilMap schedule tab" style="width: 220px; height: auto; border-radius: 12px; border: 1px solid #C4C8CA">
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p>Timeline</p><p>2024 concept · Nov 2026 rebuild</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><p>Role</p><p>Product Designer (solo)</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><p>Tools</p><p>Figma, Claude Code, Astro, MapLibre</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><p>Deliverables</p><p>Live web app, UI kit, 2 test rounds</p></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>Outcome</p><h2 style="font-size: 24px; font-weight: 700">A festival map that tells you what's where, rebuilt from a concept that never shipped</h2></div>
+<div style="border: 1px solid #D4D2CC; border-radius: 4px; background: #EEF0F0; height: 420px; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; overflow: hidden">
+<img src="/_blob/45cb9917642b9818af05233d28efd4b3" alt="FilMap v1 map" style="height: 380px; width: auto; border-radius: 16px; border: 6px solid #141414">
+<p style="max-width: 220px; color: #4B5563">[Video here: tap a vendor, the map glides to it. Use the Nov 29 recording as a looping MP4]</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid #D4D2CC; border-bottom: 1px solid #D4D2CC">
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 24px; font-weight: 700; line-height: normal">0 → 1</p><p style="line-height: normal">live, tested mobile app in about 3 weeks</p></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 24px; font-weight: 700; line-height: normal">2 rounds</p><p style="line-height: normal">of user testing, 4 people each</p></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 24px; font-weight: 700; line-height: normal">5 / 5</p><p style="line-height: normal">ease rating from 2 of 3 round 2 testers</p></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 24px; font-weight: 700; line-height: normal">2 fixes</p><p style="line-height: normal">shipped within days of round 2</p></div>
+</div>
+<p>FilMap is a map-first companion app for festivals. I designed it in Figma and directed Claude Code to build it, then tested it with 4 people, rebuilt the UI, and tested again. <a href="https://filmapv1.josh-design.workers.dev/e/demo/" style="color: #0052CC">Try the live app</a>.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>Context</p><h2 style="font-size: 24px; font-weight: 700">A volunteer project that never launched</h2></div>
+<p>In 2024 I volunteered with FilAM Arts for FPAC, a Filipino-American cultural festival in Southern California. They brought me on to design the map graphics and wanted an online companion tool, so I offered to design its UI using my product background.</p>
+<p>The printed map was used at the festival. The app never launched. Two years later I still had the frames, so I rebuilt it as a working product.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>Problem</p><h2 style="font-size: 24px; font-weight: 700">Hard-to-read maps and no app to help</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #E6ECD2; border: 2px solid #0E0F11; border-radius: 8px; box-shadow: 4px 4px 0 #0E0F11; padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><h3 style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase">#1 Maps confuse first-timers</h3><p style="line-height: 1.4">Festival maps are dense. First-time visitors don't know where food, restrooms or stages are.</p></div>
+<div style="background: #E6ECD2; border: 2px solid #0E0F11; border-radius: 8px; box-shadow: 4px 4px 0 #0E0F11; padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><h3 style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase">#2 The app never shipped</h3><p style="line-height: 1.4">The festival's only engineer was stretched across other event work, so the tool stayed in Figma.</p></div>
+<div style="background: #E6ECD2; border: 2px solid #0E0F11; border-radius: 8px; box-shadow: 4px 4px 0 #0E0F11; padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><h3 style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase">#3 Built for one event</h3><p style="line-height: 1.4">The original design only fit FPAC. Every new event would need its own tool.</p></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>Solution</p><h2 style="font-size: 24px; font-weight: 700">Solutions at a glance</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 10px; align-items: flex-start">
+<div style="flex: 0 0 180px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; text-align: left; color: #1A1A1A; font-weight: {{t.weight}}"><span aria-hidden="true" style="width: 16px; color: #0052CC">{{t.caret}}</span>{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; min-height: 445px; box-sizing: border-box; background: #FFFFFF; border: solid #000; border-width: 4px 12px 12px 4px; border-radius: 12px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center">
+<sc-if value="{{tab0}}" hint-placeholder-val="{{ true }}">
+<img src="/_blob/8235dbcb26838c68dc375e7d80bdcda5" alt="Map tab" style="width: 200px; height: auto; border: 1px solid #D4D2CC; border-radius: 12px">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px"><span style="background: #0052CC; color: #FBF9EF; border-radius: 12px; height: 40px; padding: 0 14px; display: flex; align-items: center">Solution 01</span><h3 style="font-size: 24px; font-weight: 700; line-height: 1.2">A map that reads like signage</h3><p>Category pins on the illustrated map, with First Aid and the entrance always visible.</p><p><span style="font-size: 24px; font-weight: 700; color: #0052CC">8</span> place categories, one color each</p></div>
+</sc-if>
+<sc-if value="{{tab1}}" hint-placeholder-val="{{ false }}">
+<img src="/_blob/1f0537ab5d5298a9b7711ce17216ca50" alt="Vendors tab" style="width: 200px; height: auto; border: 1px solid #D4D2CC; border-radius: 12px">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px"><span style="background: #0052CC; color: #FBF9EF; border-radius: 12px; height: 40px; padding: 0 14px; display: flex; align-items: center">Solution 02</span><h3 style="font-size: 24px; font-weight: 700; line-height: 1.2">Search by name or need</h3><p>Vendor search matches names and tags like "vegetarian", and tapping a result opens it on the map.</p><p><span style="font-size: 24px; font-weight: 700; color: #0052CC">1 tap</span> from a result to its spot on the map</p></div>
+</sc-if>
+<sc-if value="{{tab2}}" hint-placeholder-val="{{ false }}">
+<img src="/_blob/54b12e0e857583a886c300309b7c407c" alt="Schedule tab" style="width: 200px; height: auto; border: 1px solid #D4D2CC; border-radius: 12px">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px"><span style="background: #0052CC; color: #FBF9EF; border-radius: 12px; height: 40px; padding: 0 14px; display: flex; align-items: center">Solution 03</span><h3 style="font-size: 24px; font-weight: 700; line-height: 1.2">One app for any event</h3><p>Each event plugs in its own map, places, vendors and schedule. The schedule groups sets into Now, Up next and Later.</p><p><span style="font-size: 24px; font-weight: 700; color: #0052CC">1 app</span> for festivals, conventions or fairs</p></div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>Design Decision</p><h2 style="font-size: 24px; font-weight: 700">Letting go of FPAC</h2></div>
+<p>The festival's map and brand belong to FilAM Arts, so rather than depend on their assets I built a fictional demo event, Lantern Meadow Festival. That pushed a bigger decision: make FilMap a reusable tool, not a one-off. It meant less of the original story, but a stronger product.</p>
+<figure style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #FFFFFF; border: 4px solid #2F6B6E; border-radius: 12px; box-shadow: 8px 8px 0 #2F6B6E; padding: 24px; display: flex; justify-content: center; margin-bottom: 8px"><img src="/_blob/4e0a0daab8f37545d979af0381a1ac7c" alt="FilMap on a phone with Main Entrance selected" style="width: 240px; height: auto; border-radius: 16px"></div>
+<figcaption>Lantern Meadow, the fictional demo event, running on a real phone.</figcaption>
+</figure>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>Design Decision</p><h2 style="font-size: 24px; font-weight: 700">Turning "looks AI-made" into a UI kit</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #E6ECD2; border: 2px solid #0E0F11; border-radius: 8px; box-shadow: 4px 4px 0 #0E0F11; padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><h3 style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase">What I found</h3><p style="line-height: 1.4">In round 1, vegetarian food was the hardest task, red was everywhere, and parts of the UI "looked AI-made."</p></div>
+<div style="background: #E6ECD2; border: 2px solid #0E0F11; border-radius: 8px; box-shadow: 4px 4px 0 #0E0F11; padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><h3 style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase">What I noticed</h3><p style="line-height: 1.4">Rounded pills, default spacing and too many accent colors made it generic. Nothing said wayfinding.</p></div>
+<div style="background: #E6ECD2; border: 2px solid #0E0F11; border-radius: 8px; box-shadow: 4px 4px 0 #0E0F11; padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><h3 style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase">The fix</h3><p style="line-height: 1.4">Square 4/8/12px corners, one color per category, red only for medical, Inter on a 4px grid, 44px tap targets.</p></div>
+</div>
+<figure style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #FFFFFF; border: 4px solid #2F6B6E; border-radius: 12px; box-shadow: 8px 8px 0 #2F6B6E; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 8px">
+<div style="position: relative; width: 300px; height: 607px; border-radius: 12px; overflow: hidden; border: 1px solid #D4D2CC">
+<img src="/_blob/0d50df5d053703a1dfcb46dad983a6e8" alt="Map after the UI kit" style="position: absolute; inset: 0; width: 300px; height: 607px">
+<img src="/_blob/3fb473bb50fec29c1d2449f565d3967d" alt="Map before testing" style="position: absolute; inset: 0; width: 300px; height: 607px; clip-path: inset(0 {{clip}}% 0 0)">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{split}}%; width: 3px; background: #0052CC"></div>
+</div>
+<label style="width: 300px; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<span style="display: flex; justify-content: space-between"><span>v0, round 1</span><span>v1, after the UI kit</span></span>
+<input type="range" min="0" max="100" step="1" value="{{split}}" onChange="{{slide}}" aria-label="Compare the map before and after the UI kit" style="width: 100%; accent-color: #0052CC">
+</label>
+</div>
+<figcaption>Drag to compare the same map before testing and after the UI kit.</figcaption>
+</figure>
+<div style="height: 120px; border: 1px dashed #9CA3AF; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #4B5563">[Image: Figma style guide, colors, type and components]</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>Smaller fixes</p><h2 style="font-size: 24px; font-weight: 700">Fixing what round 2 found</h2></div>
+<p>I retested with 4 people. Vegetarian food was still the hardest task, and this time I could see why. Both fixes shipped after round 2, so they haven't been tested yet.</p>
+<ul style="padding-left: 24px; display: flex; flex-direction: column; gap: 4px"><li>Search in the top bar. Testers looked for search on the map, not under Vendors. A search button now opens Vendors with the keyboard up.</li></ul>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0">
+<figure style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px"><figcaption>Before</figcaption><img src="/_blob/0d50df5d053703a1dfcb46dad983a6e8" alt="Top bar without search" style="width: 100%; max-width: 280px; height: auto; border: 1px solid #D4D2CC"></figure>
+<figure style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px"><figcaption>After</figcaption><img src="/_blob/8235dbcb26838c68dc375e7d80bdcda5" alt="Top bar with search button" style="width: 100%; max-width: 280px; height: auto; border: 1px solid #D4D2CC"></figure>
+</div>
+<ul style="padding-left: 24px; display: flex; flex-direction: column; gap: 4px"><li>Center on the selected place. After picking a vendor, the place was hard to spot. The map now glides to it, with a ring in its category color.</li></ul>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0">
+<figure style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px"><figcaption>Before (v0)</figcaption><img src="/_blob/527f60e9bd07d82b1ada955326e377e3" alt="v0 selected pin, not centered" style="width: 100%; max-width: 280px; height: auto; border: 1px solid #D4D2CC"></figure>
+<figure style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px"><figcaption>After</figcaption><img src="/_blob/50a9bc9a35410ec1d87d27a7ef2246fa" alt="v1 selected pin centered with a category ring" style="width: 100%; max-width: 280px; height: auto; border: 1px solid #D4D2CC"></figure>
+</div>
+<figure style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #FFFFFF; border: 4px solid #2F6B6E; border-radius: 12px; box-shadow: 8px 8px 0 #2F6B6E; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; margin-bottom: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; max-width: 320px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-family: Inter, sans-serif; font-weight: 500; cursor: pointer">{{c.name}}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 24px">
+<div style="width: 48px; height: 48px; box-sizing: border-box; border: 3px solid {{sel.ring}}; border-radius: 12px; padding: 2px; background: #FFFFFF"><div style="width: 38px; height: 38px; box-sizing: border-box; border-radius: 8px; background: {{sel.fill}}; border: 2px solid {{sel.edge}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{sel.icon}}" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
+<div style="width: 220px; background: #FDFDFD; border: 1px solid #E3E5E6; border-radius: 12px; padding: 16px; font-family: Inter, sans-serif; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #4B5563">{{sel.name}}</span><span style="display: flex; gap: 8px; align-items: stretch; font-size: 16px; font-weight: 500"><span style="width: 4px; border-radius: 2px; background: {{sel.ring}}"></span>{{sel.place}}</span></div>
+</div>
+</div>
+<figcaption>Pick a category: the ring, pin and accent bar all take its color. Only First Aid uses red.</figcaption>
+</figure>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>If I kept going</p><h2 style="font-size: 24px; font-weight: 700">What I'd do next</h2></div>
+<ul style="padding-left: 24px; display: flex; flex-direction: column; gap: 4px">
+<li>"You are here." Show the visitor's location on the illustrated map, the original business goal. I'd test it first from a set starting point, since GPS only makes sense at a real venue.</li>
+<li>More event types. Demo packs for a convention and a fair, to prove the app works beyond festivals.</li>
+</ul>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #D4D2CC; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D4D2CC; padding-bottom: 8px"><p>Reflection</p><h2 style="font-size: 24px; font-weight: 700">Looking back</h2></div>
+<ul style="padding-left: 24px; display: flex; flex-direction: column; gap: 4px">
+<li>Scope. I parked tester requests like individual vendor pins and a new restroom icon so I could ship and retest on time.</li>
+<li>Working with an agent. Directing Claude Code let me move like a small team, but only because I reviewed every change and kept automated checks in place.</li>
+</ul>
+<p>The biggest thing I took from it: the fastest way to a better design is a working version in people's hands.</p>
+</section>
+
+<footer style="display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #D4D2CC; padding-bottom: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<p style="display: flex; gap: 16px"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a></p>
+<p>Josh B · Product Designer · 2026</p>
+</div>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":7400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 0, split: 50, cat: 'food' }; }
+  renderVals() {
+    const tabNames = ['Map', 'Vendors', 'Schedule'];
+    const tabs = tabNames.map((label, i) => ({
+      label, caret: this.state.tab === i ? '▸' : '', weight: this.state.tab === i ? 700 : 400,
+      pick: () => this.setState({ tab: i })
+    }));
+    const CATS = [
+      { id: 'food', name: 'Food', ring: '#B4561C', fill: '#B4561C', edge: '#FFFFFF', icon: '#FFFFFF', place: 'Ember Hill Flatbreads' },
+      { id: 'stages', name: 'Stages', ring: '#6A3D7C', fill: '#6A3D7C', edge: '#FFFFFF', icon: '#FFFFFF', place: 'Grove Stage' },
+      { id: 'shopping', name: 'Shopping', ring: '#2F6B6E', fill: '#2F6B6E', edge: '#FFFFFF', icon: '#FFFFFF', place: 'Makers Row' },
+      { id: 'water', name: 'Water', ring: '#1F7699', fill: '#1F7699', edge: '#FFFFFF', icon: '#FFFFFF', place: 'Water Refill Station' },
+      { id: 'firstaid', name: 'First Aid', ring: '#B3261E', fill: '#FFFFFF', edge: '#B3261E', icon: '#B3261E', place: 'North Medic Tent' }
+    ];
+    const sel = CATS.find(c => c.id === this.state.cat) || CATS[0];
+    const cats = CATS.map(c => {
+      const on = c.id === sel.id;
+      return { name: c.name, on: on ? 'true' : 'false', bg: on ? '#0E0F11' : '#FDFDFD', fg: on ? '#FFFFFF' : '#0E0F11', border: on ? '#0E0F11' : '#C4C8CA', pick: () => this.setState({ cat: c.id }) };
+    });
+    const split = this.state.split;
+    return {
+      tabs, tab0: this.state.tab === 0, tab1: this.state.tab === 1, tab2: this.state.tab === 2,
+      split, clip: 100 - split,
+      slide: (e) => this.setState({ split: Math.round(Number(e.target.value)) }),
+      cats, sel
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/*
+ * FilMap case study fonts. Imported only by src/pages/work/filmap.astro, so this
+ * import and variable ship on that page alone.
+ *
+ *   Inter 500   category picker buttons, details card
+ *   Inter 600   problem / found / noticed / fix card headings
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap");
+
+:root {
+	--filmap-font: "Inter", system-ui, sans-serif;
+}

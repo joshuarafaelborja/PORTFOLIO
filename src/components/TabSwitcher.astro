@@ -11,6 +11,10 @@
 // variant="loop" (Loop case study, Figma 989:208 + 992:224): blue/grey tabs, the panels
 // sit in a white card with thick black bottom/right edges, a "Solution 0N" chip with a
 // star, centered copy, and an inline blue stat. Default variant output is unchanged.
+//
+// variant="filmap" (FilMap case study): same white card as loop, teal #2F6B6E tabs and
+// "Solution 0N" chip, no star, Space Grotesk. The screenshot (item.image) sits beside
+// left-aligned copy and an inline teal stat. Default and loop output are unchanged.
 import Stat from "./Stat.astro";
 
 export interface TabItem {
@@ -31,11 +35,12 @@ interface Props {
 	items: TabItem[];
 	/** "dark" = light text, for use inside a dark (#1e1e1e) frame. */
 	tone?: "light" | "dark";
-	variant?: "default" | "loop";
+	variant?: "default" | "loop" | "filmap";
 }
 
 const { label, items, tone = "light", variant = "default" } = Astro.props;
 const loop = variant === "loop";
+const filmap = variant === "filmap";
 // Prefix element ids so several switchers can live on one page.
 const idPrefix = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 ---
@@ -43,14 +48,14 @@ const idPrefix = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 <div
 	class="tab-switcher flex w-full flex-col gap-6 sm:gap-8"
 	data-tab-switcher
-	data-variant={loop ? "loop" : undefined}
+	data-variant={loop ? "loop" : filmap ? "filmap" : undefined}
 >
-	<div class:list={["flex flex-col gap-6 sm:flex-row sm:items-start", loop ? "sm:gap-[10px]" : "sm:gap-8"]}>
+	<div class:list={["flex flex-col gap-6 sm:flex-row sm:items-start", loop || filmap ? "sm:gap-[10px]" : "sm:gap-8"]}>
 	<div
 		role="tablist"
 		aria-label={label}
 		aria-orientation="vertical"
-		class:list={["flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:min-w-[180px]", !loop && "sm:pt-[39px]"]}
+		class:list={["flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:min-w-[180px]", !loop && !filmap && "sm:pt-[39px]"]}
 	>
 		{
 			items.map((s, i) => (
@@ -76,7 +81,7 @@ const idPrefix = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 	<div
 		class:list={[
 			"grid min-w-0 flex-1",
-			loop &&
+			(loop || filmap) &&
 				"rounded-[12px] border-t-4 border-r-[12px] border-b-[12px] border-l-4 border-black bg-white p-4 sm:min-h-[445px] sm:p-6",
 		]}
 	>
@@ -110,6 +115,29 @@ const idPrefix = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 						</div>
 						{s.stat && <Stat value={s.stat} label={s.statLabel ?? ""} variant="loop" />}
 					</Fragment>
+				) : filmap ? (
+					<div class="flex w-full flex-wrap items-center justify-center gap-6">
+						{s.image && (
+							<img
+								src={s.image.src}
+								alt={s.image.alt}
+								class="h-auto max-w-full shrink-0 rounded-[12px] border border-[#d4d2cc]"
+								style={`width: ${s.image.maxWidth}px`}
+							/>
+						)}
+						<div class="flex min-w-0 flex-[1_1_240px] flex-col items-start gap-3">
+							<span class="flex h-10 items-center rounded-[12px] bg-[#2f6b6e] px-[14px] font-space-grotesk text-base text-[#fbf9ef]">
+								{s.tag}
+							</span>
+							<h3 class="font-space-grotesk text-2xl leading-[1.2] font-bold text-[#1a1a1a]">{s.heading}</h3>
+							{s.body && <p class="font-space-grotesk text-base text-[#1a1a1a]">{s.body}</p>}
+							{s.stat && (
+								<p class="font-space-grotesk text-base text-[#1a1a1a]">
+									<span class="text-2xl font-bold text-[#2f6b6e]">{s.stat}</span> {s.statLabel}
+								</p>
+							)}
+						</div>
+					</div>
 				) : (
 				<Fragment>
 				<span class="rounded-[12px] bg-[#531ac7] px-[14px] py-1 font-space-grotesk text-base font-bold text-[#f3f1f1]">
@@ -202,6 +230,30 @@ const idPrefix = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 	}
 	@media (prefers-reduced-motion: reduce) {
 		[data-variant="loop"] .solution-tab {
+			transition: none;
+		}
+	}
+
+	/* FilMap variant: teal #2F6B6E active, grey inactive, light teal hover. */
+	[data-variant="filmap"] .solution-tab:hover {
+		background-color: #d5e3e3;
+		color: #1a1a1a;
+	}
+	[data-variant="filmap"] .solution-tab[aria-selected="true"] {
+		background-color: #2f6b6e;
+		color: #fbf9ef;
+	}
+	[data-variant="filmap"] .solution-tab:focus-visible {
+		outline-color: #2f6b6e;
+	}
+	[data-variant="filmap"] .solution-tab:hover:not([aria-selected="true"]) .caret-inactive {
+		opacity: 0.6;
+	}
+	[data-variant="filmap"] .solution-tab:hover:not([aria-selected="true"]) .caret-active {
+		opacity: 0;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		[data-variant="filmap"] .solution-tab {
 			transition: none;
 		}
 	}

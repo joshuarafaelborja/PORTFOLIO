@@ -1,0 +1,589 @@
+---
+// FilMap case study. Built from docs/2026-12-10-filmap-case-study-mockup.html (approved
+// design), on the same structure as the Loop case study (src/pages/work/loop.astro).
+// All copy and image imports live in src/data/filmap.ts.
+import "../../styles/filmap-fonts.css";
+import { Image, getImage } from "astro:assets";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import CaseStudySection from "../../components/CaseStudySection.astro";
+import TabSwitcher, { type TabItem } from "../../components/TabSwitcher.astro";
+import StatStrip from "../../components/StatStrip.astro";
+import Footer from "../../components/Footer.astro";
+import {
+	page,
+	liveApp,
+	hero,
+	meta,
+	outcome,
+	context,
+	problem,
+	solution,
+	solutionImages,
+	tryIt,
+	fpac,
+	uiKit,
+	fixes,
+	categories,
+	next,
+	reflection,
+} from "../../data/filmap";
+
+// Tab screenshots show at 200px; webp at 2x.
+const tabs: TabItem[] = await Promise.all(
+	solution.tabs.map(async (t) => ({
+		id: t.id,
+		label: t.label,
+		tag: t.tag,
+		heading: t.heading,
+		body: t.body,
+		stat: t.stat,
+		statLabel: t.statLabel,
+		image: {
+			src: (await getImage({ src: solutionImages[t.id], width: 400, format: "webp" })).src,
+			alt: t.imageAlt,
+			maxWidth: 200,
+		},
+	})),
+);
+
+const text = "font-space-grotesk text-base text-[#1a1a1a]";
+const bullets = "flex list-disc flex-col gap-1 pl-6 font-space-grotesk text-base text-[#1a1a1a]";
+// Problem and Found / Noticed / Fix cards. Grid rows stretch, so cards in a row are the
+// same height; content is top-anchored so the headings line up.
+const card = "filmap-card flex flex-col items-center justify-start gap-2 px-6 py-5 text-center";
+const cardBody = "font-space-grotesk text-base leading-[1.4] text-[#1a1a1a]";
+const cat0 = categories[0];
+const catVars = (c: (typeof categories)[number]) =>
+	`--cat-ring: ${c.ring}; --cat-fill: ${c.fill}; --cat-edge: ${c.edge}; --cat-icon: ${c.icon}`;
+---
+
+<CaseStudyLayout title={page.title} heroSrc={hero.src} heroAlt={hero.alt} meta={meta}>
+	<CaseStudySection eyebrow={outcome.eyebrow} heading={outcome.heading}>
+		<!-- Screen recording in a phone bezel. Autoplays muted on loop, like the Loop page.
+		     The button only shows with reduced motion or when the video is paused, e.g. if
+		     the browser blocks autoplay. No poster: #t=0.001 makes iOS paint the first frame. -->
+		<div class="flex w-full justify-center rounded-[4px] border border-[#d4d2cc] bg-[#eef0f0] px-4 py-5">
+			<div class="relative max-w-full">
+				<video
+					autoplay
+					muted
+					loop
+					playsinline
+					preload="metadata"
+					width={outcome.video.width}
+					height={outcome.video.height}
+					aria-label={outcome.video.label}
+					class="block h-auto w-[231px] max-w-full rounded-[16px] border-[6px] border-[#141414]"
+				>
+					<source src={`${outcome.video.src}#t=0.001`} type="video/mp4" />
+				</video>
+				<button
+					type="button"
+					hidden
+					data-play={outcome.video.play}
+					data-pause={outcome.video.pause}
+					class="absolute bottom-3 left-3 min-h-11 rounded-[4px] bg-[#1a1a1a] px-3 py-1 font-space-grotesk text-base text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1a1a1a]"
+				>
+					{outcome.video.play}
+				</button>
+				<!-- Inline and right after the video, so it runs before autoplay starts. -->
+				<script is:inline>
+					(() => {
+						const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+						const wrap = document.currentScript.parentElement;
+						const video = wrap.querySelector("video");
+						const button = wrap.querySelector("button");
+						const sync = () => {
+							button.hidden = !reduce && !video.paused;
+							button.textContent = video.paused ? button.dataset.play : button.dataset.pause;
+						};
+						if (reduce) {
+							video.autoplay = false;
+							video.removeAttribute("autoplay");
+							video.pause();
+							sync();
+						} else {
+							// Autoplay blocked: leave it paused and offer Play.
+							video.play().catch(sync);
+						}
+						video.addEventListener("play", sync);
+						video.addEventListener("pause", sync);
+						button.addEventListener("click", () => {
+							if (video.paused) video.play();
+							else video.pause();
+						});
+					})();
+				</script>
+			</div>
+		</div>
+		<!-- Same strip and border as the Loop and EduSeek stats. -->
+		<StatStrip stats={outcome.stats} class="border-y border-[#d4d2cc]" />
+		<p class={text}>
+			{outcome.body} <a href={liveApp} class="text-link">{outcome.link}</a>.
+		</p>
+	</CaseStudySection>
+
+	<CaseStudySection eyebrow={context.eyebrow} heading={context.heading}>
+		{context.body.map((p) => <p class={text}>{p}</p>)}
+	</CaseStudySection>
+
+	<CaseStudySection eyebrow={problem.eyebrow} heading={problem.heading}>
+		<!-- Stacked below lg, three across from lg up (same grid as Loop's Problem pills). -->
+		<ul class="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
+			{
+				problem.cards.map((c) => (
+					<li class={card}>
+						<h3 class="filmap-card-heading">{c.heading}</h3>
+						<p class={cardBody}>{c.body}</p>
+					</li>
+				))
+			}
+		</ul>
+	</CaseStudySection>
+
+	<CaseStudySection eyebrow={solution.eyebrow} heading={solution.heading}>
+		<TabSwitcher label="Solutions" items={tabs} variant="filmap" />
+	</CaseStudySection>
+
+	<!-- Not in the mockup. The iframe is only created when "Load the live app" is clicked.
+	     Below 640px the phone frame is hidden and only the new-tab link shows. -->
+	<CaseStudySection eyebrow={tryIt.eyebrow} heading={tryIt.heading}>
+		<p class={text}>{tryIt.body}</p>
+		<div
+			class="flex w-full flex-col items-center gap-4"
+			data-try
+			data-src={liveApp}
+			data-title={tryIt.iframeTitle}
+			data-loading={tryIt.loading}
+		>
+			<div class="filmap-feature filmap-try-stage mb-2 w-full justify-center p-6">
+				<!-- Phone frame: a 390 x 844 viewport, scaled to the frame's width. -->
+				<div class="w-[320px] max-w-full rounded-[28px] border-[6px] border-[#141414] bg-[#141414]">
+					<div class="relative aspect-[390/844] w-full overflow-hidden rounded-[22px] bg-[#e6ecd2]" data-try-screen>
+						<div class="absolute inset-0 z-10 flex items-center justify-center" data-try-cover>
+							<Image
+								src={solutionImages.map}
+								alt=""
+								widths={[320, 480]}
+								sizes="320px"
+								class="absolute inset-0 h-full w-full object-cover opacity-40"
+							/>
+							<button
+								type="button"
+								data-try-load
+								class="filmap-try-btn relative min-h-11 rounded-[8px] bg-[#2f6b6e] px-4 font-space-grotesk text-base font-bold text-[#fbf9ef]"
+							>
+								{tryIt.load}
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<p class="filmap-try-mobile font-space-grotesk text-base text-[#1a1a1a]">{tryIt.mobileNote}</p>
+			<a href={liveApp} target="_blank" rel="noopener noreferrer" class="text-link w-fit font-space-grotesk text-base">
+				{tryIt.open}
+			</a>
+		</div>
+	</CaseStudySection>
+
+	<CaseStudySection eyebrow={fpac.eyebrow} heading={fpac.heading}>
+		<p class={text}>{fpac.body}</p>
+		<figure class="flex w-full flex-col gap-2">
+			<div class="filmap-feature mb-2 flex justify-center p-6">
+				<Image
+					src={fpac.image.src}
+					alt={fpac.image.alt}
+					widths={[240, 480]}
+					sizes="240px"
+					class="h-auto w-[240px] max-w-full rounded-[16px]"
+				/>
+			</div>
+			<figcaption class={text}>{fpac.caption}</figcaption>
+		</figure>
+	</CaseStudySection>
+
+	<CaseStudySection eyebrow={uiKit.eyebrow} heading={uiKit.heading}>
+		<ul class="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
+			{
+				uiKit.cards.map((c) => (
+					<li class={card}>
+						<h3 class="filmap-card-heading">{c.heading}</h3>
+						<p class={cardBody}>{c.body}</p>
+					</li>
+				))
+			}
+		</ul>
+		<!-- Before/after slider: v0 on top, clipped from the right by the range value. -->
+		<figure class="flex w-full flex-col gap-2">
+			<div class="filmap-feature mb-2 flex flex-col items-center gap-4 p-6" data-compare>
+				<div
+					class="relative aspect-[480/972] w-[300px] max-w-full overflow-hidden rounded-[12px] border border-[#d4d2cc]"
+					style="--split: 50%"
+					data-compare-frame
+				>
+					<Image
+						src={uiKit.slider.after.src}
+						alt={uiKit.slider.after.alt}
+						widths={[300, 480]}
+						sizes="300px"
+						class="absolute inset-0 h-full w-full"
+					/>
+					<div class="filmap-compare-before absolute inset-0">
+						<Image
+							src={uiKit.slider.before.src}
+							alt={uiKit.slider.before.alt}
+							widths={[300, 479]}
+							sizes="300px"
+							class="h-full w-full"
+						/>
+					</div>
+					<div aria-hidden="true" class="filmap-compare-line absolute inset-y-0 w-[3px] bg-[#0052cc]"></div>
+				</div>
+				<label class="flex w-[300px] max-w-full flex-col gap-1 font-space-grotesk text-base text-[#1a1a1a]">
+					<span class="flex justify-between gap-4">
+						<span>{uiKit.slider.beforeLabel}</span>
+						<span class="text-right">{uiKit.slider.afterLabel}</span>
+					</span>
+					<input
+						type="range"
+						min="0"
+						max="100"
+						step="1"
+						value="50"
+						aria-label={uiKit.slider.label}
+						aria-valuetext="50% v0, 50% v1"
+						class="filmap-range h-11 w-full cursor-pointer"
+						data-compare-input
+					/>
+				</label>
+			</div>
+			<figcaption class={text}>{uiKit.slider.caption}</figcaption>
+		</figure>
+		{/* TODO: Figma style guide image (colors, type and components) goes here. */}
+	</CaseStudySection>
+
+	<CaseStudySection eyebrow={fixes.eyebrow} heading={fixes.heading}>
+		<p class={text}>{fixes.intro}</p>
+		{
+			fixes.items.map((f) => (
+				<div class="flex flex-col">
+					<ul class={bullets}>
+						<li>{f.body}</li>
+					</ul>
+					<!-- Before/After side by side from 640px (24px gap), stacked below. Each image and
+					     its caption are centered in their column. -->
+					<div class="mt-4 mb-4 flex flex-col gap-4 sm:flex-row sm:gap-6">
+						{[f.before, f.after].map((img) => (
+							<figure class="flex min-w-0 flex-1 flex-col items-center gap-2">
+								<figcaption class:list={[text, "text-center"]}>{img.label}</figcaption>
+								<Image
+									src={img.src}
+									alt={img.alt}
+									widths={[280, img.src.width]}
+									sizes="280px"
+									class:list={[
+										"w-full max-w-[280px] border border-[#d4d2cc]",
+										f.crop ? "aspect-[2/1] object-cover object-top" : "h-auto",
+									]}
+								/>
+							</figure>
+						))}
+					</div>
+				</div>
+			))
+		}
+		<!-- Category picker: each button recolors the pin ring and the details card's accent bar. -->
+		<figure class="flex w-full flex-col gap-2">
+			<!-- Stacked and centered: label, then the button row, then the preview. -->
+			<div class="filmap-feature mb-2 flex flex-col items-center gap-8 p-8" data-picker style={catVars(cat0)}>
+				<div class="flex w-full flex-col items-center gap-3">
+					<p id="filmap-cat-label" class="font-space-grotesk text-base text-[#1a1a1a]">{fixes.picker.label}</p>
+					<div role="group" aria-labelledby="filmap-cat-label" class="filmap-cats" data-cat-row>
+						{
+							categories.map((c, i) => (
+								<button
+									type="button"
+									aria-pressed={i === 0 ? "true" : "false"}
+									data-vars={catVars(c)}
+									data-name={c.name}
+									data-place={c.place}
+									class="filmap-cat cursor-pointer rounded-[8px] border"
+								>
+									<span aria-hidden="true" class="filmap-cat-dot" style={`background-color: ${c.ring}`}></span>
+									{c.name}
+								</button>
+							))
+						}
+					</div>
+				</div>
+				<div class="flex items-center gap-6">
+					<div aria-hidden="true" class="filmap-pin">
+						<div class="filmap-pin-inner">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+								<path d="M12 5v14M5 12h14"></path>
+							</svg>
+						</div>
+					</div>
+					<div class="filmap-details flex w-[220px] flex-col gap-1 rounded-[12px] border border-[#e3e5e6] bg-[#fdfdfd] p-4" aria-live="polite">
+						<span class="text-base text-[#4b5563]" data-cat-name>{cat0.name}</span>
+						<span class="flex items-stretch gap-2 text-base font-medium text-[#0e0f11]">
+							<span aria-hidden="true" class="filmap-accent w-1 shrink-0 rounded-[2px]"></span>
+							<span data-cat-place>{cat0.place}</span>
+						</span>
+					</div>
+				</div>
+			</div>
+			<figcaption class={text}>{fixes.picker.caption}</figcaption>
+		</figure>
+	</CaseStudySection>
+
+	<CaseStudySection eyebrow={next.eyebrow} heading={next.heading}>
+		<ul class={bullets}>
+			{next.bullets.map((b) => <li>{b}</li>)}
+		</ul>
+	</CaseStudySection>
+
+	<CaseStudySection eyebrow={reflection.eyebrow} heading={reflection.heading}>
+		<div class="flex flex-col gap-2">
+			<ul class={bullets}>
+				{reflection.bullets.map((b) => <li>{b}</li>)}
+			</ul>
+			<p class={text}>{reflection.body}</p>
+		</div>
+	</CaseStudySection>
+
+	<Footer />
+</CaseStudyLayout>
+
+<style>
+	/* Problem and Found / Noticed / Fix cards: sage fill, thin black border, hard black
+	   offset shadow. FilMap's take on Loop's .loop-pill. */
+	.filmap-card {
+		background-color: #e6ecd2;
+		border: 2px solid #0e0f11;
+		border-radius: 8px;
+		box-shadow: 4px 4px 0 0 #0e0f11;
+	}
+	.filmap-card-heading {
+		font-family: var(--filmap-font);
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.5;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: #0e0f11;
+	}
+	/* Feature card: white, teal border and teal offset shadow. FilMap's take on .loop-card. */
+	.filmap-feature {
+		background-color: #fff;
+		border: 4px solid #2f6b6e;
+		border-radius: 12px;
+		box-shadow: 8px 8px 0 0 #2f6b6e;
+	}
+
+	/* Before/after slider. --split is set on the frame by the script. */
+	.filmap-compare-before {
+		clip-path: inset(0 calc(100% - var(--split)) 0 0);
+	}
+	.filmap-compare-line {
+		left: var(--split);
+		transform: translateX(-50%);
+	}
+	.filmap-range {
+		accent-color: #0052cc;
+	}
+	.filmap-range:focus-visible {
+		outline: 2px solid #0052cc;
+		outline-offset: 2px;
+	}
+
+	/* Category picker. */
+	.filmap-cat,
+	.filmap-details {
+		font-family: var(--filmap-font);
+		font-weight: 500;
+	}
+	.filmap-cats {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		width: 100%;
+	}
+	/* Under 640px: two columns, First Aid (last) spans both. */
+	@media (max-width: 639px) {
+		.filmap-cats {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.filmap-cats .filmap-cat:last-child {
+			grid-column: 1 / -1;
+		}
+	}
+	.filmap-cat {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 20px;
+		background-color: #fdfdfd;
+		border-color: #c4c8ca;
+		color: #0e0f11;
+	}
+	.filmap-cat:hover:not([aria-pressed="true"]) {
+		border-color: #0e0f11;
+	}
+	.filmap-cat[aria-pressed="true"] {
+		background-color: #0e0f11;
+		border-color: #0e0f11;
+		color: #fff;
+	}
+	.filmap-cat-dot {
+		flex-shrink: 0;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+	}
+	/* Keeps the dot visible on the black pressed fill. */
+	.filmap-cat[aria-pressed="true"] .filmap-cat-dot {
+		box-shadow: 0 0 0 1px #fff;
+	}
+	.filmap-cat:focus-visible {
+		outline: 2px solid #0e0f11;
+		outline-offset: 2px;
+	}
+	.filmap-pin {
+		box-sizing: border-box;
+		width: 48px;
+		height: 48px;
+		padding: 2px;
+		border: 3px solid var(--cat-ring);
+		border-radius: 12px;
+		background-color: #fff;
+	}
+	.filmap-pin-inner {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		border: 2px solid var(--cat-edge);
+		border-radius: 8px;
+		background-color: var(--cat-fill);
+		color: var(--cat-icon);
+	}
+	.filmap-accent {
+		background-color: var(--cat-ring);
+	}
+	.filmap-pin,
+	.filmap-pin-inner,
+	.filmap-accent {
+		transition:
+			border-color 200ms ease-out,
+			background-color 200ms ease-out,
+			color 200ms ease-out;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.filmap-pin,
+		.filmap-pin-inner,
+		.filmap-accent {
+			transition: none;
+		}
+	}
+
+	/* Try it: phone frame from 640px up, just the link below that. */
+	.filmap-try-stage {
+		display: flex;
+	}
+	.filmap-try-mobile {
+		display: none;
+	}
+	.filmap-try-btn:focus-visible {
+		outline: 3px solid #0e0f11;
+		outline-offset: 2px;
+	}
+	@media (max-width: 639px) {
+		.filmap-try-stage {
+			display: none;
+		}
+		.filmap-try-mobile {
+			display: block;
+		}
+	}
+</style>
+
+<script>
+	// Before/after slider.
+	document.querySelectorAll<HTMLElement>("[data-compare]").forEach((root) => {
+		const frame = root.querySelector<HTMLElement>("[data-compare-frame]")!;
+		const input = root.querySelector<HTMLInputElement>("[data-compare-input]")!;
+		const update = () => {
+			const v = Number(input.value);
+			frame.style.setProperty("--split", `${v}%`);
+			input.setAttribute("aria-valuetext", `${v}% v0, ${100 - v}% v1`);
+		};
+		input.addEventListener("input", update);
+		update();
+	});
+
+	// Category picker.
+	document.querySelectorAll<HTMLElement>("[data-picker]").forEach((root) => {
+		const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("button[data-vars]"));
+		const name = root.querySelector<HTMLElement>("[data-cat-name]")!;
+		const place = root.querySelector<HTMLElement>("[data-cat-place]")!;
+		buttons.forEach((button) => {
+			button.addEventListener("click", () => {
+				buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+				root.setAttribute("style", button.dataset.vars!);
+				name.textContent = button.dataset.name!;
+				place.textContent = button.dataset.place!;
+			});
+		});
+	});
+
+	// Try it: create the iframe on request, render it at 390 x 844 and scale it to fit.
+	const NATIVE_WIDTH = 390;
+	const NATIVE_HEIGHT = 844;
+	document.querySelectorAll<HTMLElement>("[data-try]").forEach((root) => {
+		const screen = root.querySelector<HTMLElement>("[data-try-screen]")!;
+		const cover = root.querySelector<HTMLElement>("[data-try-cover]")!;
+		const button = root.querySelector<HTMLButtonElement>("[data-try-load]")!;
+		button.addEventListener("click", () => {
+			// aria-disabled, not disabled, so keyboard focus stays on the button while loading.
+			if (button.getAttribute("aria-disabled") === "true") return;
+			button.setAttribute("aria-disabled", "true");
+			button.setAttribute("aria-live", "polite");
+			button.textContent = root.dataset.loading!;
+			const iframe = document.createElement("iframe");
+			iframe.src = root.dataset.src!;
+			iframe.title = root.dataset.title!;
+			iframe.width = String(NATIVE_WIDTH);
+			iframe.height = String(NATIVE_HEIGHT);
+			Object.assign(iframe.style, {
+				position: "absolute",
+				top: "0",
+				left: "0",
+				width: `${NATIVE_WIDTH}px`,
+				height: `${NATIVE_HEIGHT}px`,
+				border: "0",
+				transformOrigin: "0 0",
+			});
+			const fit = () => {
+				iframe.style.transform = `scale(${screen.clientWidth / NATIVE_WIDTH})`;
+			};
+			new ResizeObserver(fit).observe(screen);
+			fit();
+			iframe.addEventListener(
+				"load",
+				() => {
+					cover.remove();
+					iframe.focus();
+				},
+				{ once: true },
+			);
+			screen.appendChild(iframe);
+		});
+	});
+</script>
