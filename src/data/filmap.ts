@@ -3,18 +3,18 @@
 // mockup text verbatim, except the "Try it" section, which is new and not in the mockup.
 //
 // Images are imported from src/assets/work/filmap/ and resized by astro:assets.
-// Phone screenshots are 480 x 972 (v0 exports 479 x 971); v1-phone-entrance is 1206 x 2124.
-// Not used on the page: mid-map.png, v1-map-hero.jpg. card.png is the hero and the
+// Phone screenshots are 480 x 972 (v0 exports 479 x 971).
+// Not used on the page: mid-map.png, v1-map-hero.jpg, v1-phone-entrance.png. card.png is the hero and the
 // homepage card.
 
 import glide from "../assets/work/filmap/glide.mp4?url";
+import scheduleToMap from "../assets/work/filmap/schedule-to-map.mp4?url";
 import card from "../assets/work/filmap/card.png";
 import v1Map from "../assets/work/filmap/v1-map.png";
 import v1MapNoSearch from "../assets/work/filmap/v1-map-nosearch.png";
 import v1Vendors from "../assets/work/filmap/v1-vendors.png";
 import v1Schedule from "../assets/work/filmap/v1-schedule.png";
 import v1WaterSelected from "../assets/work/filmap/v1-water-selected.png";
-import v1PhoneEntrance from "../assets/work/filmap/v1-phone-entrance.png";
 import v0Map from "../assets/work/filmap/v0-map.png";
 import v0WaterSelected from "../assets/work/filmap/v0-water-selected.png";
 
@@ -40,11 +40,11 @@ export const meta = [
 export const outcome = {
 	eyebrow: "Outcome",
 	heading: "A festival map that tells you what's where, rebuilt from a concept that never shipped",
-	// Screen recording, 720 x 1248, 5.8s, no audio, 378 KB.
+	// Screen recording, 720 x 1270 (re-export with the full tab bar), no audio, 392 KB.
 	video: {
 		src: glide,
 		width: 720,
-		height: 1248,
+		height: 1270,
 		label: "Tapping a vendor in FilMap: the map glides to its spot and rings it in its category color",
 		play: "Play",
 		pause: "Pause",
@@ -143,8 +143,16 @@ export const fpac = {
 	eyebrow: "Design Decision",
 	heading: "Letting go of FPAC",
 	body: "The festival's map and brand belong to FilAM Arts, so rather than depend on their assets I built a fictional demo event, Lantern Meadow Festival. That pushed a bigger decision: make FilMap a reusable tool, not a one-off. It meant less of the original story, but a stronger product.",
-	image: { src: v1PhoneEntrance, alt: "FilMap on a phone with Main Entrance selected" },
-	caption: "Lantern Meadow, the fictional demo event, running on a real phone.",
+	// Screen recording, 720 x 1248, 5.0s, no audio, 409 KB.
+	video: {
+		src: scheduleToMap,
+		width: 720,
+		height: 1248,
+		label: "Tapping a set in FilMap's schedule: the map opens and centers on its stage",
+		play: "Play",
+		pause: "Pause",
+	},
+	caption: "Lantern Meadow, the fictional demo event: tap a set in the schedule and the map takes you there.",
 };
 
 export const uiKit = {

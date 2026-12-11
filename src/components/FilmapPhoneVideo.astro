@@ -1,0 +1,74 @@
+---
+// Phone-framed screen recording for the FilMap case study (src/pages/work/filmap.astro).
+// 340px wide from 640px up, the container's full inner width below that, in a #141414
+// bezel. Height follows the video's own aspect ratio (h-auto), so nothing is cropped.
+//
+// Autoplays muted on loop. The text button below the phone only shows with reduced
+// motion (video paused, Play/Pause offered) or when the video is paused, e.g. if the
+// browser blocks autoplay. It never covers the recording. No poster: #t=0.001 makes iOS
+// paint the first frame.
+
+interface Props {
+	src: string;
+	width: number;
+	height: number;
+	label: string;
+	play?: string;
+	pause?: string;
+}
+
+const { src, width, height, label, play = "Play", pause = "Pause" } = Astro.props;
+---
+
+<div class="flex w-full max-w-full flex-col items-center gap-2 sm:w-[340px]">
+	<video
+		autoplay
+		muted
+		loop
+		playsinline
+		preload="metadata"
+		width={width}
+		height={height}
+		aria-label={label}
+		class="block h-auto w-full rounded-[16px] border-[6px] border-[#141414] bg-[#141414]"
+	>
+		<source src={`${src}#t=0.001`} type="video/mp4" />
+	</video>
+	<button
+		type="button"
+		hidden
+		data-play={play}
+		data-pause={pause}
+		class="min-h-11 min-w-11 cursor-pointer px-3 font-space-grotesk text-base text-[#1a1a1a] underline underline-offset-4 hover:text-[#0052cc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1a1a]"
+	>
+		{play}
+	</button>
+	<!-- Inline and right after the video, so it runs before autoplay starts. -->
+	<script is:inline>
+		(() => {
+			const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const wrap = document.currentScript.parentElement;
+			const video = wrap.querySelector("video");
+			const button = wrap.querySelector("button");
+			const sync = () => {
+				button.hidden = !reduce && !video.paused;
+				button.textContent = video.paused ? button.dataset.play : button.dataset.pause;
+			};
+			if (reduce) {
+				video.autoplay = false;
+				video.removeAttribute("autoplay");
+				video.pause();
+				sync();
+			} else {
+				// Autoplay blocked: leave it paused and offer Play.
+				video.play().catch(sync);
+			}
+			video.addEventListener("play", sync);
+			video.addEventListener("pause", sync);
+			button.addEventListener("click", () => {
+				if (video.paused) video.play();
+				else video.pause();
+			});
+		})();
+	</script>
+</div>
