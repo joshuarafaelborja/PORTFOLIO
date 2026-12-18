@@ -44,11 +44,15 @@ const { title = "Josh Borja — Product Designer", noindex = false, wide = false
 				<nav class="flex h-16 items-center justify-between border-b border-[#d4d2cc]">
 					<a
 						href="/"
-						class="link-hover w-fit font-serif text-4xl font-bold leading-normal text-[#0052cc] hover:text-[#003d99]"
+						class="link-hover w-fit font-serif text-4xl font-bold leading-normal text-[#0052cc] hover:text-[#003d99] focus-visible:text-[#003d99]"
+						style="view-transition-name: site-logo; view-transition-class: site-nav"
 					>
 						JB
 					</a>
-					<div class="flex items-center gap-8 font-space-grotesk text-base font-bold text-[#1a1a1a]">
+					<div
+						class="flex items-center gap-8 font-space-grotesk text-base font-bold text-[#1a1a1a]"
+						style="view-transition-name: site-links; view-transition-class: site-nav"
+					>
 						{/* Hidden until there are more than 3 case studies and the /works archive earns a nav slot. */}
 						{/* <a href="/works" class="link-hover">WORKS</a> */}
 						<a href="/information" class="link-hover">ABOUT ME</a>

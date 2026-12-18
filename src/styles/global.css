@@ -26,21 +26,113 @@
 		box-shadow: 0 10px 24px -10px rgba(26, 26, 26, 0.35);
 	}
 
-	/* Text links — email, LinkedIn, GitHub, case study links.
-	   No static underline; it grows in on hover instead, alongside a color shift. */
+	/* Nav links (JB, ABOUT ME, RESUME).
+	   No static underline; it grows in on hover and on keyboard focus, alongside a color shift.
+	   The focus ring eases in from 8px out to 4px, and a press nudges the link down 1px (60ms),
+	   matching the step buttons. */
 	.link-hover {
 		text-decoration: none;
 		background-image: linear-gradient(currentColor, currentColor);
 		background-repeat: no-repeat;
 		background-position: 0 100%;
 		background-size: 0% 1px;
+		outline: 2px solid transparent;
+		outline-offset: 8px;
 		transition:
 			color 200ms ease-out,
-			background-size 200ms ease-out;
+			background-size 200ms ease-out,
+			transform 200ms ease-out,
+			outline-offset 200ms ease-out,
+			outline-color 200ms ease-out;
 	}
-	.link-hover:hover {
+	.link-hover:hover,
+	.link-hover:focus-visible {
 		color: #4a4a4a;
 		background-size: 100% 1px;
+	}
+	.link-hover:focus-visible {
+		outline-color: #0052cc;
+		outline-offset: 4px;
+	}
+	.link-hover:active {
+		transform: translateY(1px);
+		transition-duration: 60ms;
+	}
+
+	/* Inline link in gray running text (homepage hero). Keeps its static underline so it reads
+	   as a link at rest; on hover/focus the text darkens and the underline thickens 1px -> 2px. */
+	.quiet-link {
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+		outline: 2px solid transparent;
+		outline-offset: 8px;
+		transition:
+			color 200ms ease-out,
+			text-decoration-thickness 200ms ease-out,
+			outline-offset 200ms ease-out,
+			outline-color 200ms ease-out;
+	}
+	.quiet-link:hover,
+	.quiet-link:focus-visible {
+		color: #1a1a1a;
+		text-decoration-thickness: 2px;
+	}
+	.quiet-link:focus-visible {
+		outline-color: #0052cc;
+		outline-offset: 4px;
+	}
+
+	/* Focus ring that eases in (homepage cards): transparent 8px out at rest, link blue at 4px
+	   on keyboard focus. */
+	.focus-ring {
+		outline: 2px solid transparent;
+		outline-offset: 8px;
+		transition:
+			outline-offset 200ms ease-out,
+			outline-color 200ms ease-out;
+	}
+	.focus-ring:focus-visible {
+		outline-color: #0052cc;
+		outline-offset: 4px;
+	}
+
+	/* Underline that grows under a card title when its card (.group) is hovered or focused. */
+	.underline-grow {
+		background-image: linear-gradient(currentColor, currentColor);
+		background-repeat: no-repeat;
+		background-position: 0 100%;
+		background-size: 0% 1px;
+		transition: background-size 200ms ease-out;
+	}
+	@media (hover: hover) {
+		.group:hover .underline-grow {
+			background-size: 100% 1px;
+		}
+	}
+	.group:focus-visible .underline-grow {
+		background-size: 100% 1px;
+	}
+
+	/* Forced-colors mode paints transparent outlines, so show these rings only on focus there. */
+	@media (forced-colors: active) {
+		.link-hover:not(:focus-visible),
+		.quiet-link:not(:focus-visible),
+		.focus-ring:not(:focus-visible) {
+			outline-style: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.link-hover,
+		.quiet-link,
+		.focus-ring,
+		.underline-grow {
+			transition: none;
+		}
+		.link-hover:active {
+			transform: none;
+		}
 	}
 
 	/* Inline text links — email, LinkedIn, resume, GitHub.
@@ -94,4 +186,38 @@
 		overflow: hidden;
 		transition: height 250ms ease-out;
 	}
+}
+
+/*
+ * Cross-page transitions (Chrome/Edge 126+, Safari 18.2+; other browsers navigate instantly).
+ * A homepage tile and its case study hero share view-transition-name work-<slug> (class
+ * work-media), so the tile grows into the hero, and shrinks back on Back. The rest of the
+ * page cross-fades. Off under reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+::view-transition-group(.work-media) {
+	animation-duration: 300ms;
+	animation-timing-function: ease-out;
+}
+/* Tile (4:5) and hero (wide) differ in shape: crop both snapshots to the moving box instead of
+   letting one overflow it (snapshots don't clip on their own, hence overflow: clip). */
+::view-transition-old(.work-media),
+::view-transition-new(.work-media) {
+	height: 100%;
+	object-fit: cover;
+	overflow: clip;
+}
+/* The homepage nav spans 1280px and other pages' 960px, so the logo and links would
+   double-expose in a cross-fade; named, they slide to their new spot instead. */
+::view-transition-group(.site-nav) {
+	animation-duration: 300ms;
+	animation-timing-function: ease-out;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 200ms;
 }

@@ -19,9 +19,18 @@ interface Props {
 }
 
 const { title, heroSrc, heroAlt, meta, noindex } = Astro.props;
+
+// /work/<slug>: the hero takes the view-transition name of that slug's homepage tile.
+const slug = Astro.url.pathname.match(/^\/work\/([^/]+)/)?.[1];
 ---
 
 <Layout title={`${title} — JB`} noindex={noindex}>
-	<CaseStudyHero title={title} heroSrc={heroSrc} heroAlt={heroAlt} meta={meta} />
+	<CaseStudyHero
+		title={title}
+		heroSrc={heroSrc}
+		heroAlt={heroAlt}
+		meta={meta}
+		transitionName={slug && `work-${slug}`}
+	/>
 	<slot />
 </Layout>

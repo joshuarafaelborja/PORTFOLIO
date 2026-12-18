@@ -16,9 +16,14 @@ interface Props {
 	/** Placeholder label used when heroSrc is empty ("Screenshot: <name>"). */
 	heroPlaceholder?: string;
 	meta: MetaItem[];
+	/** view-transition-name shared with this case study's homepage tile (work-<slug>). */
+	transitionName?: string;
 }
 
-const { title, heroSrc, heroAlt, heroPlaceholder = "hero", meta } = Astro.props;
+const { title, heroSrc, heroAlt, heroPlaceholder = "hero", meta, transitionName } = Astro.props;
+const transitionStyle = transitionName
+	? `view-transition-name: ${transitionName}; view-transition-class: work-media`
+	: undefined;
 ---
 
 <section class="flex flex-col gap-4 border-b border-[#d4d2cc] pb-8">
@@ -32,9 +37,13 @@ const { title, heroSrc, heroAlt, heroPlaceholder = "hero", meta } = Astro.props;
 				sizes="(min-width: 1056px) 960px, 100vw"
 				loading="eager"
 				class="h-auto w-full rounded-[4px] border border-[#d4d2cc]"
+				style={transitionStyle}
 			/>
 		) : heroSrc ? (
-			<div class="aspect-[960/479] w-full overflow-hidden rounded-[4px] border border-[#d4d2cc] bg-[#1a1a1a]">
+			<div
+				class="aspect-[960/479] w-full overflow-hidden rounded-[4px] border border-[#d4d2cc] bg-[#1a1a1a]"
+				style={transitionStyle}
+			>
 				<img src={heroSrc} alt={heroAlt} class="h-full w-full object-cover" />
 			</div>
 		) : (

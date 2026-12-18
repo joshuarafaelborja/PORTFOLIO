@@ -88,12 +88,17 @@ const works: Work[] = [
 				<li>
 					<a
 						href={work.href}
-						class="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0052cc]"
+						class="group focus-ring block"
 						aria-labelledby={`work-${work.slug}-title`}
 						aria-describedby={`work-${work.slug}-meta work-${work.slug}-description`}
 						data-work-card
 					>
-						<div class="relative aspect-4/5 overflow-hidden bg-[#efebdd]">
+						<!-- Press: the tile dips to 99% (60ms in, 200ms back). view-transition-name pairs it
+						     with the case study hero so it grows into it on click (see global.css). -->
+						<div
+							class="relative aspect-4/5 overflow-hidden bg-[#efebdd] transition-transform duration-200 ease-out group-active:duration-60 motion-safe:group-active:scale-99"
+							style={`view-transition-name: work-${work.slug}; view-transition-class: work-media`}
+						>
 							<div class="h-full w-full transition-transform duration-400 ease-out motion-safe:pointer-fine:group-hover:scale-103 motion-safe:group-focus-visible:scale-103">
 								<img
 									src={work.poster.src}
@@ -122,7 +127,7 @@ const works: Work[] = [
 						     tiles), flex-wrap drops the meta under the title instead of truncating it. -->
 						<div class="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 font-space-grotesk text-base leading-6">
 							<p id={`work-${work.slug}-title`} class="font-medium text-[#1a1a1a]">
-								{work.title}
+								<span class="underline-grow">{work.title}</span>
 							</p>
 							<p id={`work-${work.slug}-meta`} class="text-[#6b6a66]">
 								{work.meta}
@@ -138,12 +143,15 @@ const works: Work[] = [
 	</ul>
 	<!-- Videos are decorative (aria-hidden) and have no src until they are about to play, so
 	     without JS, or under reduced motion, only posters load.
-	     Hover + fine pointer: play from the start on mouseenter or keyboard focus, fade in once
-	     'playing' fires (no black flash), pause and fade out on leave/blur.
+	     Hover + fine pointer: play from the start after a 100ms hover intent (so sweeping the
+	     mouse across the grid doesn't fetch every video) or at once on keyboard focus, fade in
+	     once 'playing' fires (no black flash), pause and fade out on leave/blur.
 	     No hover (touch): play while at least 25% in view, pause when out. -->
 	<script is:inline>
 		(() => {
 			if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+			// iOS Safari only applies :active (the tile press) when a touchstart listener exists.
+			document.addEventListener("touchstart", () => {}, { passive: true });
 
 			const videos = document.querySelectorAll("[data-work-card] video[data-src]");
 			const load = (video) => {
@@ -165,8 +173,12 @@ const works: Work[] = [
 						video.pause();
 						hide(video);
 					};
-					card.addEventListener("mouseenter", start);
+					let intent;
+					card.addEventListener("mouseenter", () => {
+						intent = setTimeout(start, 100);
+					});
 					card.addEventListener("mouseleave", () => {
+						clearTimeout(intent);
 						if (!card.matches(":focus-visible")) stop();
 					});
 					card.addEventListener("focus", () => {
