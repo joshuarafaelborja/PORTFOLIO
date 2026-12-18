@@ -54,7 +54,7 @@ const works: Work[] = [
 		slug: "loop",
 		title: "Loop",
 		meta: "Contract · 2025",
-		description: "Landing page and B2B onboarding for e-bikes",
+		description: "Landing page and B2B onboarding for e‑bikes", // U+2011 non-breaking hyphen
 		poster: { ...loopPoster, alt: "Loop landing page: a rider on a city bike under the headline Smarter. Not harder." },
 		video: loopVideo,
 		href: "/work/loop",
@@ -128,7 +128,7 @@ const works: Work[] = [
 								{work.meta}
 							</p>
 						</div>
-						<p id={`work-${work.slug}-description`} class="mt-1 font-space-grotesk text-base leading-6 text-[#6b6a66]">
+						<p id={`work-${work.slug}-description`} class="mt-1 font-space-grotesk text-base leading-6 text-pretty text-[#6b6a66]">
 							{work.description}
 						</p>
 					</a>
