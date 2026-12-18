@@ -1,72 +1,193 @@
 ---
-import loopHero from "../assets/work/loop/2026-10-29-loop-hero.png";
-import filmapCard from "../assets/work/filmap/card.png";
+// Looping card videos, 1200 x 750 (16:10), no audio, shown in 4:5 tiles (object-cover).
+// Each tile shows a static poster first. The video is only fetched once it is about to play.
+import eduseekVideo from "../assets/work/home-cards/eduseek-card.mp4?url";
+import eduseekPoster from "../assets/work/home-cards/eduseek-card-poster.jpg";
+import coachVideo from "../assets/work/home-cards/coach-card.mp4?url";
+import coachPoster from "../assets/work/home-cards/coach-card-poster.jpg";
+import loopVideo from "../assets/work/home-cards/loop-card.mp4?url";
+import loopPoster from "../assets/work/home-cards/loop-card-poster.jpg";
+import filmapVideo from "../assets/work/home-cards/filmap-card.mp4?url";
+import filmapPoster from "../assets/work/home-cards/filmap-card-poster.jpg";
+
+interface Props {
+	class?: string;
+}
 
 interface Work {
+	slug: string;
 	title: string;
 	tagline: string;
-	img: string;
-	imgAlt: string;
-	years: string;
+	poster: { src: string; width: number; height: number; alt: string };
+	// Looping video that plays over the poster. Viable Community has none: poster only.
+	video?: string;
+	// CSS object-position for poster and video, when the centered 4:5 crop cuts the subject.
+	focus?: string;
 	href: string;
 }
 
+const { class: className } = Astro.props;
+
 const works: Work[] = [
 	{
-		title: "Eduseek.AI",
-		tagline: "PRODUCT DESIGN / AI UX / EDTECH",
-		img: "/images/work/eduseek/hero-2x.png",
-		imgAlt: "Eduseek.AI session replay dashboard",
-		years: "2025 - 2026",
-		href: "/work/eduseek",
-	},
-	{
-		title: "Coach",
-		tagline: "PRODUCT DESIGN / AI/ML / BUILDER",
-		img: "/images/work/coach/hero-2x.png",
-		imgAlt: "Coach mobile app calculator screen",
-		years: "2024 - 2026",
-		href: "/work/coach",
-	},
-	{
-		title: "Loop",
-		tagline: "PRODUCT DESIGN / B2B ONBOARDING / MOBILITY",
-		img: loopHero.src,
-		imgAlt: "Loop wordmark with the letter o repeated around it, suggesting a loop",
-		years: "2025",
-		href: "/work/loop",
-	},
-	{
+		slug: "filmap",
 		title: "FilMap",
 		tagline: "From an unshipped 2024 concept to a live, tested festival app",
-		img: filmapCard.src,
-		imgAlt: "FilMap's Map, Vendors and Schedule tabs on three phone screens",
-		years: "2024 · 2026",
+		poster: { ...filmapPoster, alt: "FilMap's map tab on a phone screen" },
+		video: filmapVideo,
 		href: "/work/filmap",
 	},
 	{
+		slug: "coach",
+		title: "Coach",
+		tagline: "PRODUCT DESIGN / AI/ML / BUILDER",
+		poster: { ...coachPoster, alt: "Coach mobile app calculator screen" },
+		video: coachVideo,
+		href: "/work/coach",
+	},
+	{
+		slug: "loop",
+		title: "Loop",
+		tagline: "PRODUCT DESIGN / B2B ONBOARDING / MOBILITY",
+		poster: { ...loopPoster, alt: "Loop landing page: a rider on a city bike under the headline Smarter. Not harder." },
+		video: loopVideo,
+		// Centered crop clips the right edge of the headline; this keeps it and the rider.
+		focus: "57% 50%",
+		href: "/work/loop",
+	},
+	{
+		slug: "eduseek",
+		title: "Eduseek.AI",
+		tagline: "PRODUCT DESIGN / AI UX / EDTECH",
+		poster: { ...eduseekPoster, alt: "Eduseek.AI date range picker" },
+		video: eduseekVideo,
+		href: "/work/eduseek",
+	},
+	{
+		slug: "viable-community",
 		title: "Viable Community",
 		tagline: "PRODUCT DESIGN / UX RESEARCH / E-COMMERCE",
-		img: "/images/work/viable-community/hero-2x.png",
-		imgAlt: "Viable Marketplace storefront homepage",
-		years: "2025 - 2026",
+		poster: {
+			src: "/images/work/viable-community/hero-2x.png",
+			width: 1440,
+			height: 1125,
+			alt: "Viable Marketplace storefront homepage",
+		},
+		// Centered crop cuts the wordmark and headline in half; anchor left to keep both.
+		focus: "0% 50%",
 		href: "/work/viable-community",
 	},
 ];
 ---
 
-<section class="flex flex-col gap-4 border-b border-[#d4d2cc] pb-8">
-	<h2 class="font-space-grotesk text-2xl font-bold text-[#1a1a1a]"><span class="font-normal">2026 </span>&gt; Selected Works</h2>
-	{
-		works.map((work) => (
-			<a href={work.href} class="card-hover flex w-full flex-col gap-3">
-				<p class="font-space-grotesk text-base font-bold text-[#1a1a1a]">{work.title}</p>
-				<p class="font-space-grotesk text-base text-[#1a1a1a]">{work.tagline}</p>
-				<div class="card-hover-surface aspect-[960/540] w-full overflow-hidden bg-[#1a1a1a]">
-					<img src={work.img} alt={work.imgAlt} class="h-full w-full object-cover" loading="lazy" />
-				</div>
-				<p class="font-space-grotesk text-base text-[#1a1a1a]">{work.years}</p>
-			</a>
-		))
-	}
+<section class:list={["border-b border-[#d4d2cc] pb-8", className]} aria-labelledby="selected-work-heading">
+	<h2 id="selected-work-heading" class="sr-only">Selected work</h2>
+	<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		{
+			works.map((work) => (
+				<li>
+					<a
+						href={work.href}
+						class="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0052cc]"
+						aria-labelledby={`work-${work.slug}-title`}
+						aria-describedby={`work-${work.slug}-tagline`}
+						data-work-card
+					>
+						<div class="relative aspect-4/5 overflow-hidden bg-[#efebdd]">
+							<div class="h-full w-full transition-transform duration-400 ease-out motion-safe:pointer-fine:group-hover:scale-103 motion-safe:group-focus-visible:scale-103">
+								<img
+									src={work.poster.src}
+									width={work.poster.width}
+									height={work.poster.height}
+									alt={work.poster.alt}
+									loading="lazy"
+									decoding="async"
+									class="h-full w-full object-cover"
+									style={work.focus && `object-position: ${work.focus}`}
+								/>
+								{work.video && (
+									<video
+										muted
+										loop
+										playsinline
+										preload="none"
+										width="1200"
+										height="750"
+										aria-hidden="true"
+										tabindex="-1"
+										data-src={work.video}
+										class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-200 ease-out"
+										style={work.focus && `object-position: ${work.focus}`}
+									/>
+								)}
+							</div>
+						</div>
+						<p id={`work-${work.slug}-title`} class="mt-3 font-space-grotesk text-base leading-6 font-medium text-[#1a1a1a]">
+							{work.title}
+						</p>
+						<p id={`work-${work.slug}-tagline`} class="font-space-grotesk text-base leading-6 text-[#6b6a66]">
+							{work.tagline}
+						</p>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+	<!-- Videos are decorative (aria-hidden) and have no src until they are about to play, so
+	     without JS, or under reduced motion, only posters load.
+	     Hover + fine pointer: play from the start on mouseenter or keyboard focus, fade in once
+	     'playing' fires (no black flash), pause and fade out on leave/blur.
+	     No hover (touch): play while at least 25% in view, pause when out. -->
+	<script is:inline>
+		(() => {
+			if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+			const videos = document.querySelectorAll("[data-work-card] video[data-src]");
+			const load = (video) => {
+				if (!video.getAttribute("src")) video.src = video.dataset.src;
+			};
+			const show = (video) => video.classList.replace("opacity-0", "opacity-100");
+			const hide = (video) => video.classList.replace("opacity-100", "opacity-0");
+			for (const video of videos) video.addEventListener("playing", () => show(video));
+
+			if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+				for (const video of videos) {
+					const card = video.closest("[data-work-card]");
+					const start = () => {
+						load(video);
+						video.currentTime = 0;
+						video.play().catch(() => {});
+					};
+					const stop = () => {
+						video.pause();
+						hide(video);
+					};
+					card.addEventListener("mouseenter", start);
+					card.addEventListener("mouseleave", () => {
+						if (!card.matches(":focus-visible")) stop();
+					});
+					card.addEventListener("focus", () => {
+						if (card.matches(":focus-visible")) start();
+					});
+					card.addEventListener("blur", () => {
+						if (!card.matches(":hover")) stop();
+					});
+				}
+				return;
+			}
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					for (const { target, isIntersecting } of entries) {
+						if (isIntersecting) {
+							load(target);
+							target.play().catch(() => {});
+						} else target.pause();
+					}
+				},
+				{ threshold: 0.25 },
+			);
+			for (const video of videos) observer.observe(video);
+		})();
+	</script>
 </section>

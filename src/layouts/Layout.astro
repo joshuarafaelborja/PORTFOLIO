@@ -5,9 +5,15 @@ interface Props {
 	title?: string;
 	/** Keep the page out of search results (drafts). */
 	noindex?: boolean;
+	/**
+	 * Homepage only: a 1280px column (max-w-7xl) with 32px side padding, on the 4px scale,
+	 * so the work grid can run wider than the 960px reading column. Other pages keep the
+	 * default column untouched.
+	 */
+	wide?: boolean;
 }
 
-const { title = "Josh Borja — Product Designer", noindex = false } = Astro.props;
+const { title = "Josh Borja — Product Designer", noindex = false, wide = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -28,8 +34,13 @@ const { title = "Josh Borja — Product Designer", noindex = false } = Astro.pro
 		<title>{title}</title>
 	</head>
 	<body>
-		<main class="flex min-h-screen justify-center bg-[#fbf9ef] px-6 pt-[29px] pb-[25px] sm:px-10 lg:px-[96px]">
-			<div class="flex w-full max-w-[960px] flex-col gap-8">
+		<main
+			class:list={[
+				"flex min-h-screen justify-center bg-[#fbf9ef]",
+				wide ? "pt-7 pb-6" : "px-6 pt-[29px] pb-[25px] sm:px-10 lg:px-[96px]",
+			]}
+		>
+			<div class:list={["flex w-full flex-col gap-8", wide ? "max-w-7xl px-8" : "max-w-[960px]"]}>
 				<nav class="flex h-16 items-center justify-between border-b border-[#d4d2cc]">
 					<a
 						href="/"
@@ -41,6 +52,12 @@ const { title = "Josh Borja — Product Designer", noindex = false } = Astro.pro
 						{/* Hidden until there are more than 3 case studies and the /works archive earns a nav slot. */}
 						{/* <a href="/works" class="link-hover">WORKS</a> */}
 						<a href="/information" class="link-hover">ABOUT ME</a>
+						<a
+							href="https://drive.google.com/file/d/1XY4TtUBXoz0lVzN9LehxNH-ut6Poaz2A/view?usp=sharing"
+							class="link-hover"
+							target="_blank"
+							rel="noopener">RESUME</a
+						>
 					</div>
 				</nav>
 				<slot />
