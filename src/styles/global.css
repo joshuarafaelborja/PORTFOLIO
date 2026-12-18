@@ -123,12 +123,17 @@
 		}
 	}
 
+	/* Reduced motion keeps the underline and color transitions and the focus ring's colour fade,
+	   but the ring's offset snaps (no 8px to 4px ease) and the 1px press nudge is dropped. */
 	@media (prefers-reduced-motion: reduce) {
-		.link-hover,
-		.quiet-link,
-		.focus-ring,
-		.underline-grow {
-			transition: none;
+		.link-hover {
+			transition-property: color, background-size, outline-color;
+		}
+		.quiet-link {
+			transition-property: color, text-decoration-thickness, outline-color;
+		}
+		.focus-ring {
+			transition-property: outline-color;
 		}
 		.link-hover:active {
 			transform: none;
@@ -191,12 +196,24 @@
 /*
  * Cross-page transitions (Chrome/Edge 126+, Safari 18.2+; other browsers navigate instantly).
  * A homepage tile and its case study hero share view-transition-name work-<slug> (class
- * work-media), so the tile grows into the hero, and shrinks back on Back. The rest of the
- * page cross-fades. Off under reduced motion.
+ * work-media), so the tile grows into the hero, and shrinks back on Back; the nav logo and
+ * links slide. The rest of the page cross-fades over 200ms.
+ *
+ * Elements carry their name in --vt-name (inline style) and only get it as a
+ * view-transition-name without reduced motion. Under reduced motion nothing is named, so
+ * every navigation is just the 200ms opacity cross-fade of the whole page: no morph, no slide.
  */
+@view-transition {
+	navigation: auto;
+}
 @media (prefers-reduced-motion: no-preference) {
-	@view-transition {
-		navigation: auto;
+	.vt-work {
+		view-transition-name: var(--vt-name);
+		view-transition-class: work-media;
+	}
+	.vt-nav {
+		view-transition-name: var(--vt-name);
+		view-transition-class: site-nav;
 	}
 }
 ::view-transition-group(.work-media) {
@@ -220,4 +237,11 @@
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 200ms;
+}
+/* Reduced motion: only the opacity cross-fade above. The root group's own (no-op) size and
+   transform animation is dropped so nothing but opacity animates, for exactly 200ms. */
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(root) {
+		animation: none;
+	}
 }

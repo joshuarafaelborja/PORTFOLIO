@@ -93,11 +93,12 @@ const works: Work[] = [
 						aria-describedby={`work-${work.slug}-meta work-${work.slug}-description`}
 						data-work-card
 					>
-						<!-- Press: the tile dips to 99% (60ms in, 200ms back). view-transition-name pairs it
-						     with the case study hero so it grows into it on click (see global.css). -->
+						<!-- Press: the tile dips to 99% (60ms in, 200ms back). --vt-name pairs it with the
+						     case study hero so it grows into it on click (.vt-work, see global.css).
+						     Zoom and press are motion-safe only. -->
 						<div
-							class="relative aspect-4/5 overflow-hidden bg-[#efebdd] transition-transform duration-200 ease-out group-active:duration-60 motion-safe:group-active:scale-99"
-							style={`view-transition-name: work-${work.slug}; view-transition-class: work-media`}
+							class="vt-work relative aspect-4/5 overflow-hidden bg-[#efebdd] transition-transform duration-200 ease-out group-active:duration-60 motion-safe:group-active:scale-99"
+							style={`--vt-name: work-${work.slug}`}
 						>
 							<div class="h-full w-full transition-transform duration-400 ease-out motion-safe:pointer-fine:group-hover:scale-103 motion-safe:group-focus-visible:scale-103">
 								<img
@@ -142,16 +143,18 @@ const works: Work[] = [
 		}
 	</ul>
 	<!-- Videos are decorative (aria-hidden) and have no src until they are about to play, so
-	     without JS, or under reduced motion, only posters load.
+	     without JS only posters load.
 	     Hover + fine pointer: play from the start after a 100ms hover intent (so sweeping the
 	     mouse across the grid doesn't fetch every video) or at once on keyboard focus, fade in
 	     once 'playing' fires (no black flash), pause and fade out on leave/blur.
-	     No hover (touch): play while at least 25% in view, pause when out. -->
+	     No hover (touch): play while at least 25% in view, pause when out.
+	     Reduced motion keeps all of this: playback follows the visitor's own hover, focus or
+	     scroll, and the fade is opacity only. -->
 	<script is:inline>
 		(() => {
-			if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 			// iOS Safari only applies :active (the tile press) when a touchstart listener exists.
-			document.addEventListener("touchstart", () => {}, { passive: true });
+			if (matchMedia("(prefers-reduced-motion: no-preference)").matches)
+				document.addEventListener("touchstart", () => {}, { passive: true });
 
 			const videos = document.querySelectorAll("[data-work-card] video[data-src]");
 			const load = (video) => {

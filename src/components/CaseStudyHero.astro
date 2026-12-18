@@ -16,14 +16,13 @@ interface Props {
 	/** Placeholder label used when heroSrc is empty ("Screenshot: <name>"). */
 	heroPlaceholder?: string;
 	meta: MetaItem[];
-	/** view-transition-name shared with this case study's homepage tile (work-<slug>). */
+	/** view-transition-name shared with this case study's homepage tile (work-<slug>); applied
+	    via --vt-name and .vt-work only without reduced motion (see global.css). */
 	transitionName?: string;
 }
 
 const { title, heroSrc, heroAlt, heroPlaceholder = "hero", meta, transitionName } = Astro.props;
-const transitionStyle = transitionName
-	? `view-transition-name: ${transitionName}; view-transition-class: work-media`
-	: undefined;
+const transitionStyle = transitionName ? `--vt-name: ${transitionName}` : undefined;
 ---
 
 <section class="flex flex-col gap-4 border-b border-[#d4d2cc] pb-8">
@@ -36,12 +35,15 @@ const transitionStyle = transitionName
 				widths={[960, 1920]}
 				sizes="(min-width: 1056px) 960px, 100vw"
 				loading="eager"
-				class="h-auto w-full rounded-[4px] border border-[#d4d2cc]"
+				class:list={["h-auto w-full rounded-[4px] border border-[#d4d2cc]", transitionName && "vt-work"]}
 				style={transitionStyle}
 			/>
 		) : heroSrc ? (
 			<div
-				class="aspect-[960/479] w-full overflow-hidden rounded-[4px] border border-[#d4d2cc] bg-[#1a1a1a]"
+				class:list={[
+					"aspect-[960/479] w-full overflow-hidden rounded-[4px] border border-[#d4d2cc] bg-[#1a1a1a]",
+					transitionName && "vt-work",
+				]}
 				style={transitionStyle}
 			>
 				<img src={heroSrc} alt={heroAlt} class="h-full w-full object-cover" />
